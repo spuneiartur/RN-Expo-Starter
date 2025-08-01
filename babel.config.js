@@ -3,7 +3,12 @@ module.exports = function (api) {
     return {
         presets: ['babel-preset-expo'],
         plugins: [
-            'react-native-unistyles/plugin',
+            [
+                'react-native-unistyles/plugin',
+                {
+                    root: './constants/theme/unistyles.js',
+                },
+            ],
             [
                 'module-resolver',
                 {

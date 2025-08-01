@@ -78,7 +78,7 @@ const colors = {
         accent: '#FF7676', // Brighter accent for dark mode
 
         // Interactive elements
-        btnPrimary: '#6373FF',
+        btnPrimary: '#FBBF24',
         btnPrimaryText: white,
         btnSecondary: '#3DD5C1',
         btnSecondaryText: white,
