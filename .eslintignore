@@ -1,0 +1,27 @@
+# Native build folders
+android/
+ios/
+
+# Build artifacts
+dist/
+build/
+
+# Node modules (already ignored by default, but included for clarity)
+node_modules/
+
+# Expo managed folders
+.expo/
+.expo-shared/
+
+# Bundler outputs
+web-build/
+
+# System files
+.DS_Store
+
+# Config files (not typically linted)
+babel.config.js
+metro.config.js
+webpack.config.js
+eslint.config.js
+prettier.config.js

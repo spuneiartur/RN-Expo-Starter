@@ -1,0 +1,23 @@
+{
+    "files.autoSave": "onFocusChange",
+    "editor.tabSize": 4,
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+        "source.addMissingImports": "always",
+        "source.fixAll": "always",
+        "source.organizeImports": "always"
+    },
+    "javascript.suggest.autoImports": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "prettier.configPath": "/Users/arturspunei/work/projects/chatbox/native-chatbox/.prettierrc",
+    "extensions.ignoreRecommendations": true,
+    "editor.rulers": [140],
+    "html.format.wrapLineLength": 140,
+    "javascript.updateImportsOnFileMove.enabled": "always",
+    "eslint.nodePath": "./node_modules",
+    "github.copilot.chat.reviewSelection.instructions": [
+        {
+            "file": ".copilot-instructions.md"
+        }
+    ]
+}
