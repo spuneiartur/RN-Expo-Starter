@@ -1,4 +1,5 @@
 import { Axios, Toaster, useAuthStore } from '@lib';
+import { router } from 'expo-router';
 import { jwtDecode } from 'jwt-decode';
 
 export const login = async (email, password) => {
@@ -13,10 +14,6 @@ export const login = async (email, password) => {
             throw new Error('A intervenit o eroare. Te rugăm să încerci din nou.');
         }
 
-        // Set authorization header
-        Axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-
-        // Update auth store
         useAuthStore.setState({
             token,
             user,
@@ -34,10 +31,6 @@ export const login = async (email, password) => {
 
 export const logout = async () => {
     try {
-        // Remove authorization header
-        delete Axios.defaults.headers.common['Authorization'];
-
-        // Clear auth store
         useAuthStore.setState({
             token: null,
             user: null,
@@ -45,6 +38,8 @@ export const logout = async () => {
         });
 
         Toaster.success('Logout successful');
+
+        router.push('/login');
         return true;
     } catch (error) {
         console.error('Logout error:', error);

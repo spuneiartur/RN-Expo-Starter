@@ -1,12 +1,22 @@
 import { HelloWave, ThemedText, ThemeToggle } from '@components';
 import { ButtonPrimary } from '@components/ui/Buttons';
 import { PageContainer } from '@components/ui/PageContainers';
+import { AxiosAuth } from '@lib';
 import { logout } from 'api/auth';
 import { router } from 'expo-router';
 import { Platform, ScrollView, View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
 const HomeScreen = () => {
+    const onSecureApiRequest = async () => {
+        try {
+            const res = await AxiosAuth.get('/admin/documents');
+            console.log(res);
+        } catch (error) {
+            console.error('Error making secure API request:', error);
+        }
+    };
+
     return (
         <PageContainer>
             <ScrollView style={styles.container}>
@@ -50,6 +60,7 @@ const HomeScreen = () => {
                     <ThemedText>Below are buttons styled with react-native-unistyles:</ThemedText>
                     <View style={styles.buttonRow}>
                         <ButtonPrimary onPress={logout}>Logout!</ButtonPrimary>
+                        <ButtonPrimary onPress={onSecureApiRequest}>Make a request to a protected route</ButtonPrimary>
                         <ButtonPrimary
                             onPress={() => {
                                 router.push('/examples');
