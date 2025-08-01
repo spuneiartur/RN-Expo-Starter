@@ -1,14 +1,12 @@
 import { HelloWave, ThemedText, ThemeToggle } from '@components';
 import { ButtonPrimary } from '@components/ui/Buttons';
 import { PageContainer } from '@components/ui/PageContainers';
-import { useAuthStore } from '@lib';
+import { logout } from 'api/auth';
 import { router } from 'expo-router';
 import { Platform, ScrollView, View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
 const HomeScreen = () => {
-    const logout = useAuthStore((state) => state.logout);
-
     return (
         <PageContainer>
             <ScrollView style={styles.container}>

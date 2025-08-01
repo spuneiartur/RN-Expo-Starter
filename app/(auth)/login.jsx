@@ -1,19 +1,17 @@
 import { ThemedText } from '@components';
 import { ButtonPrimary } from '@components/ui/Buttons';
-import { useAuthStore } from '@lib';
+import { login } from 'api/auth';
 import { router } from 'expo-router';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
 export default function NotFoundScreen() {
-    const login = useAuthStore((state) => state.login);
-
     const username = 'arthurspunei@gmail.com';
     const password = 'supersecretpassword';
 
     const handleLogin = async () => {
-        const success = await login(username, password);
-        if (success) {
+        const data = await login(username, password);
+        if (data) {
             console.log('Login successful');
             router.push('/');
         } else {
